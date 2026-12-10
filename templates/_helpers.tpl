@@ -206,7 +206,7 @@ Return the proper image name
 {{- end }}
 
 {{- define "gatekey.postgresql.image" -}}
-{{- $registryName := .Values.global.imageRegistry | default "" -}}
+{{- $registryName := .Values.global.imageRegistry | default .Values.postgresql.image.registry | default "" -}}
 {{- $repositoryName := .Values.postgresql.image.repository -}}
 {{- $tag := .Values.postgresql.image.tag -}}
 {{- if $registryName }}

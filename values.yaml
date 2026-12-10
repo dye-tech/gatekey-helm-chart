@@ -468,8 +468,9 @@ postgresql:
   enabled: true
   
   image:
-    repository: postgres
-    tag: "16-alpine"
+    registry: cgr.dev
+    repository: chainguard/postgres
+    tag: "latest@sha256:4b5e0683b9fd66c840608fb8411b8d45f91f14b4e796bb09019e54c6f5e0e336"
     pullPolicy: IfNotPresent
   
   # Database credentials (use existingSecret in production)
@@ -497,11 +498,18 @@ postgresql:
     annotations:
       backup.velero.io/backup-volumes: "true"
   
-  # Pod security
+  # Pod security (Chainguard postgres runs as UID/GID 70)
   podSecurityContext:
-    runAsUser: 999
-    runAsGroup: 999
-    fsGroup: 999
+    runAsNonRoot: true
+    runAsUser: 70
+    runAsGroup: 70
+    fsGroup: 70
+
+  securityContext:
+    allowPrivilegeEscalation: false
+    capabilities:
+      drop:
+        - ALL
   
   # Health checks
   livenessProbe:

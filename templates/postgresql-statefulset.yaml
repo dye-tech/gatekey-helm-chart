@@ -26,6 +26,10 @@ spec:
         - name: postgresql
           image: {{ include "gatekey.postgresql.image" . }}
           imagePullPolicy: {{ .Values.postgresql.image.pullPolicy }}
+          {{- with .Values.postgresql.securityContext }}
+          securityContext:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
           ports:
             - name: postgres
               containerPort: 5432
